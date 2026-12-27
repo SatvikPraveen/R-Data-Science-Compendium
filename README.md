@@ -218,3 +218,7 @@ or use the "Cite this repository" button on GitHub, which reads
 ## License
 
 MIT © Satvik Praveen. See [`LICENSE.md`](LICENSE.md).
+
+---
+
+If this was useful, a star helps others find it.
