@@ -18,7 +18,7 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
@@ -42,10 +42,22 @@ jobs:
       - name: Add the research paper
         run: cp analysis/paper/paper.html docs/paper.html
 
-      - name: Deploy to GitHub pages
+      - name: Upload the site
         if: github.event_name != 'pull_request'
-        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        uses: actions/upload-pages-artifact@v5
         with:
-          clean: false
-          branch: gh-pages
-          folder: docs
+          path: docs
+
+  deploy:
+    needs: pkgdown
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
